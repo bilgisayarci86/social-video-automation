@@ -1,0 +1,61 @@
+name: Generate daily video pair
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 15 * * *"
+    - cron: "0 18 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Select topic and generate MP4 files
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from datetime import datetime, timezone
+
+          topics = json.load(open("topics.json", encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          seed = int(now.strftime("%Y%m%d")) + now.hour
+          topic = topics[seed % len(topics)]
+          subprocess.run([
+              "python", "src/generate_video.py",
+              "--title", topic["title"],
+              "--body", topic["body"],
+              "--category", topic["category"],
+              "--seed", str(seed),
+          ], check=True)
+          PY
+
+      - name: Upload video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-pair-${{ github.run_id }}
+          path: |
+            output/shorts/*.mp4
+            output/youtube/*.mp4
+            output/metadata/*.json
+          if-no-files-found: error
+          retention-days: 30

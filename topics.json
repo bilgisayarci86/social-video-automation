@@ -1,0 +1,22 @@
+[
+  {
+    "category": "teknoloji",
+    "title": "Bu teknoloji ayi neleri degistirdi?",
+    "body": "Yeni nesil yapay zeka araclari is akislariyla eskisiyle karsilastirilamaz. Onemli olan yeni ciklari hizli denemek, guvenli kullanmak ve gercek faydaya odaklanmak."
+  },
+  {
+    "category": "teknoloji haberleri",
+    "title": "Teknoloji haberlerinde kacirilmamasi gerekenler",
+    "body": "Bu hafta onemli gelismeler cihazdan buluta tasindi. Uygulamayi hizli edinmek icin yeni ozellikleri acik kaynak dokumanlarla dogrulayip kucuk bir prototip ile deneyin."
+  },
+  {
+    "category": "ogrenme",
+    "title": "Teknolojiyi 3 dakikada ogren",
+    "body": "Once temel kavrami tanimlayin, sonra kucuk bir ornek yapin ve sonunda kendi fikrinizle uyarlayin. Bu uclu dongu kalici ogrenmeyi destekler."
+  },
+  {
+    "category": "gulucu",
+    "title": "Bilgisayarlarin en sadik oldugu an",
+    "body": "Sifre sifirlandi derken enter'a bastiniz. Sonra ekran dedi ki lutfen sifre girin. Hayat bazen bir terminalden bile yorulmus gorunuyor."
+  }
+]
