@@ -7,8 +7,22 @@ import edge_tts
 
 
 async def synthesize(text: str, audio_path: Path, voice: str) -> None:
-    communicate = edge_tts.Communicate(text, voice)
-    await communicate.save(str(audio_path))
+    try:
+        communicate = edge_tts.Communicate(text, voice)
+        await communicate.save(str(audio_path))
+    except Exception:
+        import subprocess
+
+        wav_path = audio_path.with_suffix(".wav")
+        subprocess.run(
+            ["espeak-ng", "-v", "tr", "-s", "155", "-w", str(wav_path), text],
+            check=True,
+        )
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(wav_path), str(audio_path)],
+            check=True,
+        )
+        wav_path.unlink(missing_ok=True)
 
 
 def run_ffmpeg(script: str) -> None:
